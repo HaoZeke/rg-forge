@@ -72,6 +72,7 @@ ${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-refs/heads/main-
         makeBuildStep "capnp-janet-musl-static",
         makeBuildStep "vesin",
         makeBuildStep "ira",
+        makeBuildStep "rgconf",
         makeBuildStep "rginstanton",
         {
           name = "Upload all packages",

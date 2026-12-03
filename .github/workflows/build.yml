@@ -72,6 +72,13 @@ jobs:
       env:
         MACOSX_DEPLOYMENT_TARGET: '11.0'
         TARGET_PLATFORM: ${{ matrix.target }}
+      name: Build rgconf
+      run: pixi r build-ci rgconf $TARGET_PLATFORM
+      shell: bash
+    - continue-on-error: true
+      env:
+        MACOSX_DEPLOYMENT_TARGET: '11.0'
+        TARGET_PLATFORM: ${{ matrix.target }}
       name: Build rginstanton
       run: pixi r build-ci rginstanton $TARGET_PLATFORM
       shell: bash

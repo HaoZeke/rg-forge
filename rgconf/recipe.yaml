@@ -1,0 +1,100 @@
+context:
+  version: 0.1.0.dev1
+  revision: 5998c04ee31f72d4fc258529bef44ee0ada3fb08
+
+recipe:
+  name: rgconf-split
+  version: ${{ version }}
+
+source:
+  url: https://api.github.com/repos/OmniPotentRPC/rgconf/tarball/${{ revision }}
+  sha256: 8c1fad298fae74cad1e243e3f4018d64532afeee1d44a8ec01ea4d973ad4d014
+  patches:
+    - cargo-target-layout.patch
+
+outputs:
+  - package:
+      name: rgconf
+    build:
+      number: 0
+      skip: win
+      script:
+        - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+        - export CARGO_TARGET_DIR="$PWD/target"
+        - meson setup build --buildtype=release --prefix="$PREFIX" --libdir=lib
+        - meson install -C build
+        - cargo install --locked --path crates/rgconf-cli --root "$PREFIX"
+        - mkdir -p "$PREFIX/share/rgconf/schema"
+        - cp crates/rgconf-core/schema/*.capnp "$PREFIX/share/rgconf/schema/"
+    requirements:
+      build:
+        - ${{ compiler('rust') }}
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+        - cargo-bundle-licenses
+        - meson
+        - ninja
+        - python
+      run_exports:
+        - ${{ pin_subpackage('rgconf', upper_bound='x.x') }}
+    tests:
+      - package_contents:
+          bin:
+            - rgconf
+          include:
+            - rgconf.h
+          lib:
+            - rgconf_c_abi
+          files:
+            - share/rgconf/schema/rgconf.capnp
+      - script:
+          - rgconf resolve --profile eonLegacyIni --ini examples/lineb.ini | grep -F 'lineb.energyEv=0.25'
+          - $CC tests/c/abi_smoke.c -o abi-check $(pkg-config --cflags --libs rgconf)
+          - ./abi-check
+        requirements:
+          run:
+            - ${{ compiler('c') }}
+            - pkg-config
+        files:
+          source:
+            - examples/lineb.ini
+            - tests/c/abi_smoke.c
+
+  - package:
+      name: rgconf-python
+    build:
+      number: 0
+      skip: win
+      script:
+        - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
+        - python -m pip install ./python -vv --no-deps --no-build-isolation
+    requirements:
+      build:
+        - ${{ compiler('rust') }}
+        - ${{ compiler('c') }}
+        - ${{ stdlib('c') }}
+        - cargo-bundle-licenses
+      host:
+        - python
+        - pip
+        - maturin >=1.7,<2
+      run:
+        - python
+    tests:
+      - python:
+          imports:
+            - rgconf
+            - rgconf._core
+          pip_check: true
+      - script: python -c "from pathlib import Path; import rgconf; assert rgconf.resolve_lineb_ini_fields('eonLegacyIni', Path('examples/lineb.ini').read_text())['lineb.energyEv'] == 0.25"
+        files:
+          source:
+            - examples/lineb.ini
+
+about:
+  homepage: https://github.com/OmniPotentRPC/rgconf
+  summary: Resolve and validate scientific run parameters across the command line, C and Python.
+  license: MIT
+  license_file:
+    - LICENSE
+    - THIRDPARTY.yml
