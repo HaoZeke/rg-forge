@@ -12,6 +12,8 @@ Public channel: ~https://repo.prefix.dev/rg-forge~
 | ~capnp-janet~ | Host Cap'n C library + Janet module + ~capnpc-janet~ |
 | ~capnp-janet-musl-static~ | Zig-built ~libcapnp_janet.a~ for ~x86_64-linux-musl~ under ~$PREFIX/musl-static/capnp-janet/~ |
 | ~ira~ | Iterative Rotations Assignments |
+| ~rginstanton~ | Fixed-energy instanton C library, header and pkg-config metadata |
+| ~rginstanton-python~ | Python bindings and the Eckart tunneling example |
 | ~vesin~ | Neighbor lists (when not on conda-forge) |
 
 Host packages install into the normal conda prefix. ~*-musl-static~ packages install *only* under ~$PREFIX/musl-static/<name>/~ so they do not clash with host shared libs or ~capnpc-*~ tools.
