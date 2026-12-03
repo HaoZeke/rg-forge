@@ -66,7 +66,7 @@ outputs:
         - python
         - pip
         - scikit-build-core >=0.10
-        - nanobind 3.1.0
+        - nanobind ==3.1.0
         - numpy >=1.24
       run:
         - python
