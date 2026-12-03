@@ -14,8 +14,8 @@ Public channel: ~https://repo.prefix.dev/rg-forge~
 | ~ira~ | Iterative Rotations Assignments |
 | ~rgconf~ | Configuration resolver CLI, C library and Cap'n Proto schemas |
 | ~rgconf-python~ | Python bindings for typed configuration profiles |
-| ~rginstanton~ | Fixed-energy instanton C library, header and pkg-config metadata |
-| ~rginstanton-python~ | Python bindings and the Eckart tunneling example |
+| ~librginstanton~ | Fixed-energy instanton C library, header and pkg-config metadata |
+| ~rginstanton~ | Python bindings and the Eckart tunneling example |
 | ~vesin~ | Neighbor lists (when not on conda-forge) |
 
 Host packages install into the normal conda prefix. ~*-musl-static~ packages install *only* under ~$PREFIX/musl-static/<name>/~ so they do not clash with host shared libs or ~capnpc-*~ tools.
