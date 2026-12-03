@@ -1,6 +1,6 @@
 context:
-  version: 0.1.0.dev0
-  revision: 1e0b2f9286ccca17b832b6b695c349236ace3e94
+  version: 0.1.0.dev1
+  revision: c359db9c45008bb38e051bca07e1a9ec88d7708e
 
 recipe:
   name: rginstanton-split
@@ -8,7 +8,7 @@ recipe:
 
 source:
   url: https://api.github.com/repos/lode-org/rginstanton/tarball/${{ revision }}
-  sha256: d4ddd9d9864439689c380b586d29fc8d9e1117644391c5825c75d8b68cea021a
+  sha256: fbd7951adbc30bbe369ca197ddde30e7b2d8c6c2f4270866311cbd2d557d4c68
 
 outputs:
   - package:
