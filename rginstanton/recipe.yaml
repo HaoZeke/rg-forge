@@ -7,8 +7,8 @@ recipe:
   version: ${{ version }}
 
 source:
-  url: https://api.github.com/repos/lode-org/rginstanton/tarball/${{ revision }}
-  sha256: b1b0a6a09cdbd850739b6178e6cb1496fc5df861f85fea8d2b5a9a34799934e6
+  url: https://github.com/lode-org/rginstanton/archive/${{ revision }}.tar.gz
+  sha256: 36b4c6edcdadcb8d6e2f213bc4e67b366830ad27e939f4bb7daa4d24717d3143
 
 outputs:
   - package:

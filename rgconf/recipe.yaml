@@ -7,8 +7,8 @@ recipe:
   version: ${{ version }}
 
 source:
-  url: https://api.github.com/repos/OmniPotentRPC/rgconf/tarball/${{ revision }}
-  sha256: 8c1fad298fae74cad1e243e3f4018d64532afeee1d44a8ec01ea4d973ad4d014
+  url: https://github.com/OmniPotentRPC/rgconf/archive/${{ revision }}.tar.gz
+  sha256: 3938fed63a470bf6d27fcfd42ca9b0979c5d17bb48d542f606956d20f02dde02
   patches:
     - cargo-target-layout.patch
 
