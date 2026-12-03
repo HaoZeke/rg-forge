@@ -49,7 +49,7 @@ outputs:
   - package:
       name: rginstanton-python
     build:
-      number: 0
+      number: 1
       skip: win
       script:
         - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
@@ -76,7 +76,9 @@ outputs:
           imports:
             - rginstanton
           pip_check: true
-      - script: python examples/eckart.py
+      - script:
+          interpreter: bash
+          content: python examples/eckart.py
         files:
           source:
             - examples/eckart.py
