@@ -15,9 +15,13 @@ source:
 build:
   number: ${{ build_num }}
   string: h${{ hash }}_${{ build_num }}_musl
-  # Product musl is linux x86_64; zig can cross-build the .a on any host.
+  # Product is x86_64-linux-musl content indexed as linux-64 only.
+  # Building under other target_platforms would mis-label the package arch;
+  # meson also tries to run the musl sanity binary on the host (Exec format error).
   skip:
     - win
+    - osx
+    - aarch64
   script:
     file: build.sh
 

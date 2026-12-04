@@ -15,13 +15,17 @@ outputs:
   - package:
       name: rgconf
     build:
-      number: 0
+      number: 1
       skip: win
       script:
         - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
         - export CARGO_TARGET_DIR="$PWD/target"
         - meson setup build --buildtype=release --prefix="$PREFIX" --libdir=lib
         - meson install -C build
+        # Cargo cdylib LC_ID_DYLIB is the absolute build-tree path; rewrite or
+        # macOS consumers (abi smoke / dyld) keep resolving the vanished OUT_DIR.
+        - if: osx
+          then: install_name_tool -id "@rpath/librgconf_c_abi.dylib" "$PREFIX/lib/librgconf_c_abi.dylib"
         - cargo install --locked --path crates/rgconf-cli --root "$PREFIX"
         - mkdir -p "$PREFIX/share/rgconf/schema"
         - cp crates/rgconf-core/schema/*.capnp "$PREFIX/share/rgconf/schema/"
@@ -62,7 +66,7 @@ outputs:
   - package:
       name: rgconf-python
     build:
-      number: 0
+      number: 1
       skip: win
       script:
         - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
