@@ -15,6 +15,8 @@ for platform in "$target" noarch; do
   done
 done
 
+python -m conda_index --subdir "$target" --subdir noarch "$work"
+
 USE_SCCACHE=1 rattler-build build --experimental \
   -m conda_build_config.yaml -m "$recipe/variants.yaml" --no-build-id \
   --recipe "$recipe" --target-platform "$target" --output-dir "$work"
