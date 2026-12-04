@@ -11,6 +11,8 @@ Public channel: ~https://repo.prefix.dev/rg-forge~
 | ~c-capnproto-musl-static~ | Zig-built ~libcapnp_c.a~ for ~x86_64-linux-musl~ under ~$PREFIX/musl-static/c-capnproto/~ |
 | ~capnp-janet~ | Host Cap'n C library + Janet module + ~capnpc-janet~ |
 | ~capnp-janet-musl-static~ | Zig-built ~libcapnp_janet.a~ for ~x86_64-linux-musl~ under ~$PREFIX/musl-static/capnp-janet/~ |
+| ~eon~ | Long-timescale simulations and fixed-energy LI-NEB rates with ~eonclient~ |
+| ~readcon~ | Python reader for eOn configuration and trajectory files |
 | ~ira~ | Iterative Rotations Assignments |
 | ~rgconf~ | Configuration resolver CLI, C library and Cap'n Proto schemas |
 | ~rgconf-python~ | Python bindings for typed configuration profiles |
@@ -22,7 +24,7 @@ Public channel: ~https://repo.prefix.dev/rg-forge~
 | ~rgsaddle~ | Saddle-point searches (Python / nanobind) |
 | ~vesin~ | Neighbor lists (when not on conda-forge) |
 
-Pinned conda-forge staged recipes (~rgmin~, ~rgsaddle~) keep ~recipe.pin~
+The eOn feedstock and the staged recipes for ~readcon~, ~rgmin~ and ~rgsaddle~ use ~recipe.pin~
 (repo, full commit, path) plus ~variants.yaml~ in-tree; ~ci/gha/resolve_recipe.sh~
 checks out that commit instead of copying the recipe.
 

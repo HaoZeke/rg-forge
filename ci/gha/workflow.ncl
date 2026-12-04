@@ -62,6 +62,8 @@ let workflow = {
         makeBuildStep "rginstanton",
         makeBuildStep "rgmin",
         makeBuildStep "rgsaddle",
+        makeBuildStep "readcon",
+        makeBuildStep "eon",
         {
           name = "Upload all packages",
           shell = "bash",
