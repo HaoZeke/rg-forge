@@ -61,7 +61,7 @@ fi
 scratch=${2:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}}
 checkout=$(mktemp -d "$scratch/rg-forge-recipe.XXXXXXXX")
 git -C "$checkout" init --quiet
-git -C "$checkout" fetch --quiet --depth 1 --filter=blob:none "$repo" "$commit"
+git -C "$checkout" fetch --quiet --depth 1 "$repo" "$commit"
 [[ $(git -C "$checkout" rev-parse FETCH_HEAD) == "$commit" ]]
 git -C "$checkout" sparse-checkout set "$path"
 git -C "$checkout" checkout --quiet --detach FETCH_HEAD
