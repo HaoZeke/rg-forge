@@ -10,12 +10,13 @@ source:
   sha256: 62a71588eb6916eb8743e38a9d90b2c59e430ce04b1caecf7fa25e7ac607366a
   patches:
     - cargo-target-layout.patch
+    - darwin-consumer-rpath.patch
 
 outputs:
   - package:
       name: rgconf
     build:
-      number: 1
+      number: 2
       skip: win
       script:
         - cargo-bundle-licenses --format yaml --output THIRDPARTY.yml
