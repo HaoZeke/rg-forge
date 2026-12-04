@@ -18,7 +18,7 @@ cmd = "USE_SCCACHE=1 rattler-build build --experimental -m conda_build_config.ya
 
 [tasks.build-ci]
 args = ["pkg", "target"]
-cmd = "USE_SCCACHE=1 rattler-build build --experimental -m conda_build_config.yaml -m {{ pkg }}/variants.yaml --no-build-id --recipe {{ pkg }} --target-platform={{ target }} --skip-existing=all"
+cmd = "bash ci/gha/build_recipe.sh {{ pkg }} {{ target }}"
 
 [tasks.build]
 args = ["pkg"]

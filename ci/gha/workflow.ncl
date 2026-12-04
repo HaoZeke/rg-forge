@@ -52,19 +52,6 @@ let workflow = {
         { uses = "actions/checkout@v4", with = { fetch-depth = 1 } },
         { uses = "prefix-dev/setup-pixi@v0.8.8", with = { pixi-version = "v0.46.0", cache = true } },
         { name = "Add .pixi/envs/default to the $PATH", shell = "bash", run = m%"echo "$(pwd)/.pixi/envs/default/bin" >> $GITHUB_PATH"% },
-        {
-          name = "Cache rattler-build built packages for ${{ matrix.target }}",
-          uses = "actions/cache@v4",
-          with = {
-            # Path to platform-specific built packages
-            path = "${{ github.workspace }}/output/${{ matrix.target }}",
-            key = "${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-${{ github.ref }}-${{ hashFiles('**/recipe.yaml') }}",
-            restore-keys = m%"
-${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-${{ github.ref }}-
-${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-refs/heads/main-
-"%,
-          }
-        },
         makeBuildStep "c-capnproto",
         makeBuildStep "c-capnproto-musl-static",
         makeBuildStep "capnp-janet",
@@ -77,7 +64,7 @@ ${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-refs/heads/main-
           name = "Upload all packages",
           shell = "bash",
           "if" = "!cancelled() && github.event_name == 'push'",
-          run = "ci/gha/publish_packages.sh output rg-forge output/publish-manifest.tsv",
+          run = m%"ci/gha/publish_packages.sh "$RUNNER_TEMP/rg-forge-qualified" rg-forge "$RUNNER_TEMP/publish-manifest.tsv""%,
         },
       ],
     },

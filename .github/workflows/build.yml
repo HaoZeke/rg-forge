@@ -18,14 +18,6 @@ jobs:
     - name: Add .pixi/envs/default to the $PATH
       run: echo "$(pwd)/.pixi/envs/default/bin" >> $GITHUB_PATH
       shell: bash
-    - name: Cache rattler-build built packages for ${{ matrix.target }}
-      uses: actions/cache@v4
-      with:
-        key: ${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-${{ github.ref }}-${{ hashFiles('**/recipe.yaml') }}
-        path: ${{ github.workspace }}/output/${{ matrix.target }}
-        restore-keys: |-
-          ${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-${{ github.ref }}-
-          ${{ runner.os }}-${{ matrix.target }}-rattler-pkgs-refs/heads/main-
     - env:
         MACOSX_DEPLOYMENT_TARGET: '11.0'
         TARGET_PLATFORM: ${{ matrix.target }}
@@ -84,7 +76,7 @@ jobs:
       shell: bash
     - if: '!cancelled() && github.event_name == ''push'''
       name: Upload all packages
-      run: ci/gha/publish_packages.sh output rg-forge output/publish-manifest.tsv
+      run: ci/gha/publish_packages.sh "$RUNNER_TEMP/rg-forge-qualified" rg-forge "$RUNNER_TEMP/publish-manifest.tsv"
       shell: bash
     strategy:
       fail-fast: false
