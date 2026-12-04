@@ -37,8 +37,8 @@ let workflow = {
             { target = "linux-64", os = "ubuntu-22.04" },
             # { target= "win-64",    os= "windows-latest" },
             # force older macos-13 to get x86_64 runners
-            { target = "osx-64", os = "macos-13" },
-            { target = "osx-arm64", os = "macos-14" },
+            { target = "osx-64", os = "macos-15-intel" },
+            { target = "osx-arm64", os = "macos-15" },
             { target = "linux-aarch64", os = "ubuntu-22.04-arm" },
           ],
         },

@@ -105,9 +105,9 @@ jobs:
         include:
         - os: ubuntu-22.04
           target: linux-64
-        - os: macos-13
+        - os: macos-15-intel
           target: osx-64
-        - os: macos-14
+        - os: macos-15
           target: osx-arm64
         - os: ubuntu-22.04-arm
           target: linux-aarch64
