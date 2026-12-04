@@ -17,7 +17,7 @@ done
 
 USE_SCCACHE=1 rattler-build build --experimental \
   -m conda_build_config.yaml -m "$recipe/variants.yaml" --no-build-id \
-  --recipe "$recipe" --target-platform "$target" --output-dir "$work" --skip-existing=local
+  --recipe "$recipe" --target-platform "$target" --output-dir "$work"
 
 for platform in "$target" noarch; do
   for archive in "$work/$platform/"*.conda "$work/$platform/"*.tar.bz2; do
