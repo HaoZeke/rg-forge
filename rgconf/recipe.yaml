@@ -1,14 +1,13 @@
 context:
-  version: 0.2.0.dev0
-  revision: ec64601e42268106b8fe8da880116564b1c37e93
+  version: 0.2.0
 
 recipe:
   name: rgconf-split
   version: ${{ version }}
 
 source:
-  url: https://github.com/HaoZeke/rgconf/archive/${{ revision }}.tar.gz
-  sha256: 199be64569aa80a6d1410967f5c54f68967c5a23dd789e85f56724337685ee15
+  url: https://github.com/OmniPotentRPC/rgconf/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 62a71588eb6916eb8743e38a9d90b2c59e430ce04b1caecf7fa25e7ac607366a
   patches:
     - cargo-target-layout.patch
 
