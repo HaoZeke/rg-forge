@@ -1,0 +1,4 @@
+# Immutable staged-recipes tree for rgmin 0.10.0. Variants stay beside this pin.
+repo=https://github.com/HaoZeke/staged-recipes.git
+commit=8de77233f567607d59556f943a48d90646e5798e
+path=recipes/rgmin

@@ -16,7 +16,15 @@ Public channel: ~https://repo.prefix.dev/rg-forge~
 | ~rgconf-python~ | Python bindings for typed configuration profiles |
 | ~librginstanton~ | Fixed-energy instanton C library, header and pkg-config metadata |
 | ~rginstanton~ | Python bindings and the Eckart tunneling example |
+| ~librgmin~ | Local minimization C ABI (L-BFGS, CG, Newton, FIRE) |
+| ~rgmin~ | Free-threaded geometry optimizer (Python / nanobind) |
+| ~librgsaddle~ | Saddle-point search C library and pkg-config module |
+| ~rgsaddle~ | Saddle-point searches (Python / nanobind) |
 | ~vesin~ | Neighbor lists (when not on conda-forge) |
+
+Pinned conda-forge staged recipes (~rgmin~, ~rgsaddle~) keep ~recipe.pin~
+(repo, full commit, path) plus ~variants.yaml~ in-tree; ~ci/gha/resolve_recipe.sh~
+checks out that commit instead of copying the recipe.
 
 Host packages install into the normal conda prefix. ~*-musl-static~ packages install *only* under ~$PREFIX/musl-static/<name>/~ so they do not clash with host shared libs or ~capnpc-*~ tools.
 

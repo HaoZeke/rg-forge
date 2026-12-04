@@ -1,0 +1,4 @@
+python:
+  - "3.12"
+is_python_min:
+  - true

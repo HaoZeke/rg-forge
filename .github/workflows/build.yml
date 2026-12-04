@@ -74,6 +74,20 @@ jobs:
       name: Build rginstanton
       run: pixi r build-ci rginstanton $TARGET_PLATFORM
       shell: bash
+    - env:
+        MACOSX_DEPLOYMENT_TARGET: '11.0'
+        TARGET_PLATFORM: ${{ matrix.target }}
+      if: '!cancelled()'
+      name: Build rgmin
+      run: pixi r build-ci rgmin $TARGET_PLATFORM
+      shell: bash
+    - env:
+        MACOSX_DEPLOYMENT_TARGET: '11.0'
+        TARGET_PLATFORM: ${{ matrix.target }}
+      if: '!cancelled()'
+      name: Build rgsaddle
+      run: pixi r build-ci rgsaddle $TARGET_PLATFORM
+      shell: bash
     - if: '!cancelled() && github.event_name == ''push'''
       name: Upload all packages
       run: ci/gha/publish_packages.sh "$RUNNER_TEMP/rg-forge-qualified" rg-forge "$RUNNER_TEMP/publish-manifest.tsv"

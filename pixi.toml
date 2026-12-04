@@ -14,7 +14,7 @@ gen-gha = "nickel export --format yaml ci/gha/workflow.ncl -o .github/workflows/
 # Cached build
 # https://rattler.build/latest/tips_and_tricks/#using-sccache-or-ccache-with-rattler-build
 args = ["pkg"]
-cmd = "USE_SCCACHE=1 rattler-build build --experimental -m conda_build_config.yaml -m {{ pkg }}/variants.yaml --no-build-id --recipe {{ pkg }}"
+cmd = "USE_SCCACHE=1 rattler-build build --experimental -m conda_build_config.yaml -m {{ pkg }}/variants.yaml --no-build-id --recipe \"$(bash ci/gha/resolve_recipe.sh {{ pkg }})\""
 
 [tasks.build-ci]
 args = ["pkg", "target"]
@@ -22,7 +22,7 @@ cmd = "bash ci/gha/build_recipe.sh {{ pkg }} {{ target }}"
 
 [tasks.build]
 args = ["pkg"]
-cmd = "rattler-build build --experimental -m conda_build_config.yaml -m {{ pkg }}/variants.yaml --no-build-id --recipe {{ pkg }}"
+cmd = "rattler-build build --experimental -m conda_build_config.yaml -m {{ pkg }}/variants.yaml --no-build-id --recipe \"$(bash ci/gha/resolve_recipe.sh {{ pkg }})\""
 
 [dependencies]
 rattler-build = ">=0.44,<0.45"

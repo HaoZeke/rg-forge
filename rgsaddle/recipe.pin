@@ -1,0 +1,4 @@
+# Immutable staged-recipes tree for rgsaddle 0.9.0. Variants stay beside this pin.
+repo=https://github.com/HaoZeke/staged-recipes.git
+commit=c7d64d8628c06930f96d21c673419c3e1781c0b5
+path=recipes/rgsaddle

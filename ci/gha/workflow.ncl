@@ -60,6 +60,8 @@ let workflow = {
         makeBuildStep "ira",
         makeBuildStep "rgconf",
         makeBuildStep "rginstanton",
+        makeBuildStep "rgmin",
+        makeBuildStep "rgsaddle",
         {
           name = "Upload all packages",
           shell = "bash",

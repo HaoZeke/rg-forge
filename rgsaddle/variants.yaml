@@ -1,0 +1,5 @@
+# is_python_min must be true: librgsaddle skips when it is false.
+python:
+  - "3.12"
+is_python_min:
+  - true
