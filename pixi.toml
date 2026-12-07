@@ -30,4 +30,4 @@ conda-index = ">=0.6.1,<0.7"
 nickel = ">=9.9.9,<10"
 
 [pypi-dependencies]
-rgpycrumbs = { git = "https://github.com/HaoZeke/rgpycrumbs" }
+rgpycrumbs = { git = "https://github.com/HaoZeke/rgpycrumbs", rev = "06c4e170c1b6c183da8ec1b6be350ffcce44d630" }
