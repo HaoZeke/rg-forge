@@ -43,14 +43,14 @@ let workflow = {
         },
         fail-fast = false,
       },
+      # PR validation never receives OIDC credentials; publication runs in a push-only job.
       permissions = {
-        id-token = "write",
         contents = "read",
       },
       runs-on = "${{ matrix.os }}",
       steps = [
-        { uses = "actions/checkout@v4", with = { fetch-depth = 1 } },
-        { uses = "prefix-dev/setup-pixi@v0.8.8", with = { pixi-version = "v0.46.0", cache = true } },
+        { uses = "actions/checkout@11d5960a326750d5838078e36cf38b85af677262", with = { fetch-depth = 1 } },
+        { uses = "prefix-dev/setup-pixi@19eac09b398e3d0c747adc7921926a6d802df4da", with = { pixi-version = "v0.46.0", cache = true } },
         { name = "Add .pixi/envs/default to the $PATH", shell = "bash", run = m%"echo "$(pwd)/.pixi/envs/default/bin" >> $GITHUB_PATH"% },
         makeBuildStep "c-capnproto",
         makeBuildStep "c-capnproto-musl-static",
@@ -65,10 +65,73 @@ let workflow = {
         makeBuildStep "readcon",
         makeBuildStep "eon",
         {
+          name = "Record build provenance",
+          shell = "bash",
+          "if" = "!cancelled()",
+          env = {
+            TARGET_PLATFORM = m%"${{ matrix.target }}"%,
+            GIT_SHA = m%"${{ github.sha }}"%,
+          },
+          run = m%"set -euo pipefail
+mkdir -p "$RUNNER_TEMP/rg-forge-qualified"
+prov="$RUNNER_TEMP/rg-forge-qualified/provenance-${TARGET_PLATFORM}.tsv"
+{
+  printf 'git_sha\t%s\n' "$GIT_SHA"
+  printf 'target\t%s\n' "$TARGET_PLATFORM"
+  printf 'channel\thttps://prefix.dev/rg-forge\n'
+  printf 'pixi_lock_sha256\t%s\n' "$(sha256sum pixi.lock | awk '{print $1}')"
+  find "$RUNNER_TEMP/rg-forge-qualified" -type f \( -name '*.conda' -o -name '*.tar.bz2' \) -print0 | sort -z | xargs -0 -r sha256sum
+} > "$prov""%,
+        },
+        {
+          name = "Upload qualified packages for trusted publication",
+          "if" = "!cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
+          uses = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          with = {
+            name = "rg-forge-packages-${{ matrix.target }}",
+            path = "${{ runner.temp }}/rg-forge-qualified",
+            if-no-files-found = "error",
+            retention-days = 7,
+          },
+        },
+      ],
+    },
+    publish = {
+      needs = ["build"],
+      "if" = "!cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main'",
+      runs-on = "ubuntu-22.04",
+      permissions = {
+        contents = "read",
+        id-token = "write",
+      },
+      steps = [
+        { uses = "actions/checkout@11d5960a326750d5838078e36cf38b85af677262", with = { fetch-depth = 1 } },
+        { uses = "prefix-dev/setup-pixi@19eac09b398e3d0c747adc7921926a6d802df4da", with = { pixi-version = "v0.46.0", cache = true } },
+        { name = "Add .pixi/envs/default to the $PATH", shell = "bash", run = m%"echo "$(pwd)/.pixi/envs/default/bin" >> $GITHUB_PATH"% },
+        {
+          name = "Download qualified packages",
+          uses = "actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093",
+          with = {
+            pattern = "rg-forge-packages-*",
+            path = "${{ runner.temp }}/rg-forge-qualified",
+            merge-multiple = true,
+          },
+        },
+        {
           name = "Upload all packages",
           shell = "bash",
-          "if" = "!cancelled() && github.event_name == 'push'",
           run = m%"ci/gha/publish_packages.sh "$RUNNER_TEMP/rg-forge-qualified" rg-forge "$RUNNER_TEMP/publish-manifest.tsv""%,
+        },
+        {
+          name = "Upload publish manifest",
+          "if" = "always()",
+          uses = "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          with = {
+            name = "rg-forge-publish-manifest",
+            path = "${{ runner.temp }}/publish-manifest.tsv",
+            if-no-files-found = "warn",
+            retention-days = 14,
+          },
         },
       ],
     },
