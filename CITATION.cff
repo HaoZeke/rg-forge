@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: "rg-forge"
+message: If you use this software, please cite it with the metadata from this file.
+type: software
+abstract: "Repository of conda packages."
+authors:
+  - family-names: Goswami
+    given-names: Rohit
+    email: rgoswami@ieee.org
+    orcid: "https://orcid.org/0000-0002-2393-8056"
+repository-code: "https://github.com/HaoZeke/rg-forge"
+license: MIT
